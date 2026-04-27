@@ -1,0 +1,66 @@
+@startuml RAG_Bot_Evaluation_Pipeline
+
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam sequence {
+    ArrowColor           #2C3E50
+    LifeLineBorderColor  #7F8C8D
+    ParticipantBorderColor    #2C3E50
+    ParticipantBackgroundColor #D6EAF8
+    ParticipantFontStyle bold
+    NoteBorderColor      #A0A0A0
+    NoteBackgroundColor  #FFFDE7
+}
+
+participant "evaluate.py"   as E
+participant "RAGBot"        as B
+participant "FAISS"         as F
+participant "YandexGPT API" as Y
+participant "logs.jsonl"    as L
+
+== Инициализация ==
+
+E -> B : RAGBot(safe_mode=True)
+B -> F : FAISS.load_local()
+
+alt СБОЙ: индекс не найден / embeddings недоступны
+    F --> B : FileNotFoundError
+    B --> E : исключение — выход
+else OK
+    B --> E : bot готов
+end
+
+== Цикл по 11 вопросам ==
+
+E -> B : search_index(query)
+B -> F : similarity_search(k=3)
+F --> B : docs (0–3 чанка)
+B --> E : docs
+
+E -> B : ask(query)
+B -> F : similarity_search(k=3)
+
+alt СБОЙ: 0 чанков или все отфильтрованы (prompt-injection)
+    note over B : context = "Контекст отсутствует."
+else OK
+    note over B : фильтрация + санитизация чанков\nпостроение промпта
+end
+
+B -> Y : POST completion (yandexgpt-lite)
+
+alt СБОЙ: HTTP 4xx / 5xx
+    Y --> B : HTTPError
+    B --> E : исключение — запись не попадает в лог
+else "Я не знаю" (тема не в контексте)
+    Y --> B : "Я не знаю"
+    B --> E : answer
+else Успех
+    Y --> B : "Шаг 1 … Шаг 2 … Шаг 3 …"
+    B --> E : answer
+end
+
+E -> E : evaluate_success(answer, type)
+E -> L : append { query, answer, is_success, ... }
+E -> E : вывод в stdout
+
+@enduml

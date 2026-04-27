@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KnowledgeBaseBuilder", "KnowledgeBaseBuilder\KnowledgeBaseBuilder.csproj", "{FB0233B1-7AE0-4019-8C9C-3D63FAE41296}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FB0233B1-7AE0-4019-8C9C-3D63FAE41296}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB0233B1-7AE0-4019-8C9C-3D63FAE41296}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB0233B1-7AE0-4019-8C9C-3D63FAE41296}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB0233B1-7AE0-4019-8C9C-3D63FAE41296}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
