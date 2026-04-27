@@ -1,0 +1,39 @@
+@startuml
+skinparam componentStyle rectangle
+
+actor "cron / scheduler" as cron
+
+component "update_index.py\n(оркестратор, Python)" as orchestrator
+component "KnowledgeBaseBuilder\n(Task2, C#)" as indexer #lightgreen;line:darkgreen;line.bold
+component "build_index.py\n(Task3, Python)" as builder #lightblue;line:blue;line.bold
+component "RAG-бот\n(Task4, Python)" as bot
+
+database "FAISS Index\n(data/faiss_index/)" as faiss #lightgray;line.bold
+file "index_state.json\n(реестр состояния)" as registry
+file "new_files.json\n(список новых файлов)" as newfiles
+file "update_log.txt\n(лог запусков)" as log
+folder "data/output/knowledge_base/" as kb
+file "data/world.json\n(список сущностей)" as world
+cloud "Wikipedia" as wiki
+
+cron --> orchestrator : запуск по расписанию
+
+orchestrator --> indexer : subprocess\ndotnet run\n(--index-path, --index-state\n env: APP_DATA_PATH)
+indexer -[#green]-> world : читает список сущностей
+indexer -[#green]->registry : читает фактическое состояние\nобновляет после обработки
+indexer -[#green]-> wiki : грузит Add/Update страницы
+indexer -[#green]-> kb : экспортирует .txt файлы
+indexer -[#green]-> newfiles : записывает пути\nновых/обновлённых файлов
+indexer -[#green]-> orchestrator : stdout:\nADDED, UPDATED, SKIPPED,\nREMOVED, FILES_FOUND, ERRORS
+
+orchestrator --> builder : subprocess\npython build_index.py\n(--docs-path, --index-path,\n--new-files, [--incremental])
+builder -[#blue]-> newfiles : читает список файлов\nдля обработки
+builder -[#blue]-> kb : читает новые .txt файлы
+builder -[#blue]-> faiss : инкрементально дополняет\nили полностью перестраивает
+builder -[#blue]-> orchestrator : stdout:\nCHUNKS_ADDED, INDEX_SIZE
+
+orchestrator --> log : пишет результат\n(append-режим)
+
+bot --> faiss : читает при обработке\nзапросов пользователей
+
+@enduml

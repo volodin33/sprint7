@@ -1,0 +1,43 @@
+Q: Who is Kael Voss and what is his role in the Veil Grid?
+EXPECTED: главный герой, Избранный, Эшборн, Сопротивление Веритис, освободить человечество, Провидец
+TYPE: known
+
+Q: What is the Veil Grid and what purpose does it serve?
+EXPECTED: симуляция, города, районы, программы, агенты, правила взаимодействия
+TYPE: known
+
+Q: Who is Warden Krex and what are his abilities?
+EXPECTED: вежливый, профессиональный, маска, истинные намерения, физическая сила, побеждён Kael Voss
+TYPE: known
+
+Q: What is the difference between a Verity Shard and a Null Shard?
+EXPECTED: правда, Veil Grid, привычная жизнь, Dran Solus, истина, реальность
+TYPE: known
+
+Q: What is Corrath and why is it significant to The Remnants?
+EXPECTED: город, под поверхностью, последний, The Remnants, борьба, Synthients
+TYPE: known
+
+Q: What happened during The Fall Epoch?
+EXPECTED: человечество, политическая власть, военная власть, Synthients, контроль, Земля
+TYPE: known
+
+Q: Who is The Seer and what is her relationship with The Chosen?
+EXPECTED: Провидица, сопротивление, Synthients, Избранный, привязанность, Лайра Венн
+TYPE: known
+
+Q: What is the process of Syncing and what equipment does it require?
+EXPECTED: синхронизация, подключение, кабель, оборудование, оператор
+TYPE: unknown
+
+Q: Why is it fatal to disconnect a Verity from the Veil Grid without a hardline?
+EXPECTED: хардлайн, отключение, смерть, опасно, Veil Grid
+TYPE: unknown
+
+Q: What role does an operator play during the Syncing process?
+EXPECTED: оператор, поддержка, связь, синхронизация, подключение
+TYPE: unknown
+
+Q: What happens to a Verity's physical body while they are Synced into the Veil Grid?
+EXPECTED: физическое тело, подключение, бездействует, виртуальная реальность, Верити
+TYPE: unknown

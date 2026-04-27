@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "KnowledgeBaseBuilder": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "APP_DATA_PATH": "C:\\MyProjects\\Ydex\\sprint7\\data"
+      }
+    }
+  }
+}
